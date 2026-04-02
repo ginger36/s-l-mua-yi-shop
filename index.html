@@ -1,0 +1,690 @@
+```html
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>s𑄝l݂mua݁yiꫀིྀა shop - บริการเติมเกม</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* โทนสีใหม่ เขียวอ่อน-ชมพูอ่อน ไล่สีสไตล์แสงเหนือ (Aurora) */
+  --bg-gradient: linear-gradient(-45deg, #E6F9EC, #FCE4EC, #D4EED9, #F8DAE2);
+  --main: #E17596; 
+  --main-light: #FCE4EC; 
+  --secondary: #F0FAEB; 
+  --border-green: #C8E6C9; 
+  --dark: #C25E7A; 
+  --text-main: #7A6B6D; 
+  --text-light: #A09495;
+  --white: #FFFFFF;
+  --glow: rgba(225, 117, 150, 0.25);
+  --green-glow: rgba(200, 230, 201, 0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Mitr',sans-serif;}
+html { scroll-behavior: smooth; }
+body{
+background: var(--bg-gradient);
+background-size: 400% 400%;
+animation: aurora 15s ease infinite; /* เพิ่มแอนิเมชันให้พื้นหลังไหลแบบแสงเหนือ */
+color: var(--text-main);
+display:flex;
+justify-content:center;
+min-height: 100vh;
+padding-bottom: 90px;
+}
+@keyframes aurora {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+.container{
+max-width:500px;
+width:100%;
+padding:20px 15px 40px;
+z-index: 1;
+}
+
+/* กล่อง Section สไตล์พริ้งจู */
+.section{
+background: var(--white);
+border-radius: 32px; 
+padding: 28px 24px;
+margin-bottom: 24px;
+box-shadow: 0 10px 35px rgba(0,0,0,0.03);
+border: 2px solid var(--border-green);
+position: relative;
+overflow: hidden;
+scroll-margin-top: 25px;
+}
+
+h1,h2,h3{color:var(--dark);}
+.center{text-align:center;}
+
+/* ชื่อร้านแบบเรียวบาง */
+.main-title {
+    font-weight: 300; 
+    font-size: 36px;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    color: var(--main);
+}
+
+/* เมนูเลือกเกมแบบสี่เหลี่ยมจัตุรัส */
+.game-menu-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+.game-square {
+    background: var(--white);
+    border: 2.5px solid var(--border-green);
+    border-radius: 26px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    width: calc(33.33% - 16px);
+    max-width: 95px;
+    aspect-ratio: 1/1;
+    box-shadow: 0 6px 18px var(--green-glow);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.game-square:active { transform: scale(0.92); }
+.game-square img {
+    width: 100%;
+    height: 100%;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.step{
+display:flex;
+align-items:center;
+gap:14px;
+margin-bottom:14px;
+font-weight: 400;
+font-size: 15px;
+}
+.step-num{
+background:var(--secondary);
+color:var(--main);
+width:30px;height:30px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:15px;
+font-weight: 500;
+border: 1.5px solid var(--border-green);
+flex-shrink: 0;
+}
+
+.rules-box {
+    background: var(--secondary);
+    padding: 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    text-align: left;
+    line-height: 1.8;
+    border: 1.5px dashed var(--border-green);
+    color: var(--text-main);
+}
+
+/* หัวข้อเกมแบบรูปใหญ่ */
+.game-header-large {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.game-header-large img {
+    width: 85px;
+    height: 85px;
+    border-radius: 24px;
+    object-fit: cover;
+    margin-bottom: 14px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border: 4px solid #fff;
+    outline: 2px solid var(--border-green);
+}
+.game-header-large h2 {
+    font-size: 20px;
+    margin: 0;
+    color: var(--text-main);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.category-subtitle {
+    font-weight: 500;
+    color: var(--main);
+    margin: 20px 0 12px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-left: 10px;
+    border-left: 4px solid var(--main);
+}
+
+/* ตารางราคาสินค้า (แบบสี่เหลี่ยมแนวนอน คลีนๆ) */
+.item-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.item-row {
+    background: var(--white);
+    border: 1.5px solid var(--border-green);
+    border-radius: 20px;
+    padding: 14px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+}
+.item-row:active { transform: scale(0.97); }
+.item-row.selected {
+    border-color: var(--main);
+    background: var(--main-light);
+    box-shadow: 0 4px 15px var(--glow);
+}
+.item-name {
+    font-weight: 400;
+    color: var(--text-main);
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.item-row.selected .item-name {
+    color: var(--dark);
+    font-weight: 500;
+}
+.item-price {
+    color: var(--text-main);
+    font-size: 15px;
+    font-weight: 400;
+}
+.item-row.selected .item-price {
+    color: var(--dark);
+    font-weight: 500;
+}
+
+/* ไอคอนติ๊กถูกเมื่อเลือก */
+.check-icon {
+    position: absolute;
+    top: 50%;
+    left: -10px;
+    transform: translateY(-50%) scale(0.5);
+    width: 24px;
+    height: 24px;
+    background: var(--main);
+    color: #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    opacity: 0;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px var(--glow);
+}
+.item-row.selected .check-icon {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+    left: -8px;
+}
+
+/* Footer ย่อยแต่ละเกม */
+.game-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1.5px dashed var(--border-green);
+    text-align: center;
+    line-height: 1.8;
+}
+.game-footer .shop-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-main);
+    margin-bottom: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+.game-footer p {
+    font-size: 14px;
+    color: var(--text-main);
+    margin: 4px 0;
+}
+.game-footer .alert {
+    color: #E53935;
+    font-weight: 600;
+}
+
+/* Floating Bottom Bar */
+.bottom-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid var(--border-green); padding: 15px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  transform: translateY(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 -10px 30px rgba(0,0,0,0.03); z-index: 1000;
+}
+.bottom-bar.active { transform: translateY(0); }
+.bb-total { font-size: 16px; font-weight: 400; color: var(--text-light); }
+.bb-total span { font-weight: 500; color: var(--main); font-size: 20px; margin-left: 4px; }
+.bb-btn {
+  background: var(--main);
+  color: #fff; border: none; border-radius: 25px;
+  padding: 12px 28px; font-size: 15px; font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 6px 15px var(--glow);
+  transition: transform 0.2s;
+}
+.bb-btn:active { transform: scale(0.95); }
+
+/* Modal Summary */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+  z-index: 2000; display: flex; justify-content: center; align-items: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.show { opacity: 1; pointer-events: all; }
+.modal-box {
+  background: #fff; border: 2px solid var(--border-green);
+  border-radius: 32px; width: 90%; max-width: 400px; padding: 28px;
+  transform: translateY(20px); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+}
+.modal-overlay.show .modal-box { transform: translateY(0); }
+.modal-header {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 18px; border-bottom: 1px dashed var(--border-green); padding-bottom: 15px;
+}
+.modal-items { max-height: 250px; overflow-y: auto; margin-bottom: 15px; padding-right: 5px; }
+.modal-items::-webkit-scrollbar { width: 5px; }
+.modal-items::-webkit-scrollbar-track { background: var(--secondary); border-radius: 10px;}
+.modal-items::-webkit-scrollbar-thumb { background: var(--main); border-radius: 10px; }
+.modal-item { display: flex; justify-content: space-between; padding: 10px 0; font-size: 15px; border-bottom: 1px solid #f9f9f9; }
+.modal-btn-checkout {
+  background: var(--main); color: #fff; border: none; width: 100%;
+  padding: 16px; border-radius: 24px; font-size: 16px; font-weight: 500;
+  cursor: pointer; margin-top: 15px;
+  box-shadow: 0 6px 18px var(--glow);
+  transition: transform 0.2s;
+}
+.modal-btn-checkout:active { transform: scale(0.97); }
+
+.contact-btn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    background: var(--white);
+    border: 2px solid var(--border-green);
+    border-radius: 25px;
+    text-align: center;
+    color: var(--main);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    box-shadow: 0 6px 15px var(--green-glow);
+    margin-bottom: 20px;
+}
+
+/* Floating Emojis Background */
+#floating-emojis {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none; z-index: 0; overflow: hidden;
+}
+.emoji-pt {
+    position: absolute; animation: floatUp linear infinite;
+    opacity: 0; user-select: none;
+}
+@keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(-15deg) scale(0.8); opacity: 0; }
+    10%  { opacity: 0.6; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(15deg) scale(1.1); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- กล่องใส่อิโมจิพื้นหลัง -->
+<div id="floating-emojis"></div>
+
+<div class="container">
+
+<!-- ====== HEADER ====== -->
+<div class="section center" style="border:none;box-shadow:none;background:transparent; padding-top: 25px;">
+<h1 class="main-title">s𑄝l݂mua݁yiꫀིྀა shop</h1>
+<p style="color:var(--text-main);opacity:.8;margin:10px 0 15px; font-weight: 300;">
+    บริการเติมเกมราคาถูก สะดวก รวดเร็ว มั่นใจได้ 🎀
+</p>
+
+<!-- เมนูเกมแบบสี่เหลี่ยมจัตุรัส -->
+<div class="game-menu-grid">
+    <a href="#rov" class="game-square">
+        <img src="https://img2.pic.in.th/IMG_49894cbf4e0e07c6d632.jpeg" alt="ROV">
+    </a>
+    <a href="#ff" class="game-square">
+        <img src="https://img1.pic.in.th/images/IMG_4985715fe769e6bb9683.jpeg" alt="Free Fire">
+    </a>
+    <a href="#val" class="game-square">
+        <img src="https://img1.pic.in.th/images/IMG_49918a32f0eac3181c93.jpeg" alt="Valorant">
+    </a>
+    <a href="#idv" class="game-square">
+        <img src="https://img1.pic.in.th/images/IMG_4993e805eb5599e470e0.jpeg" alt="Identity V">
+    </a>
+    <a href="#ht" class="game-square">
+        <img src="https://img2.pic.in.th/IMG_499295ff08cc33a3c867.jpeg" alt="Heartopia">
+    </a>
+</div>
+</div>
+
+<!-- ====== ขั้นตอนการสั่งซื้อ ====== -->
+<div class="section">
+<h2 style="text-align:center; margin-bottom: 25px; font-size: 18px; color: var(--main);">📋 ขั้นตอนการสั่งซื้อ</h2>
+<div class="step"><div class="step-num">1</div><div>แจ้งจำนวนและชื่อเกมที่ต้องการเติม</div></div>
+<div class="step"><div class="step-num">2</div><div>ตรวจสอบความถูกต้องของเลข ID</div></div>
+<div class="step"><div class="step-num">3</div><div>โอนเงินพร้อมแนบสลิปหลักฐาน</div></div>
+<div class="step"><div class="step-num">4</div><div>ส่งเลขให้ทางร้านดำเนินการตามคิว</div></div>
+<div class="step"><div class="step-num">5</div><div>รอรับยอดเข้าเกม และให้เครดิตร้าน</div></div>
+</div>
+
+<!-- ====== กฎของร้าน ====== -->
+<div class="section">
+<h2 style="text-align:center; margin-bottom: 18px; font-size: 18px; color: var(--main);">📍 กฎของร้าน</h2>
+<div class="rules-box">
+    • หากลูกค้าให้เลขผิด ทางร้านไม่รับผิดชอบนะคะ โปรดเช็คดีๆ<br>
+    • หลังจบการซื้อขายรบกวนลูกค้าให้เครดิตตลอดนะคะ จะนับเป็นการสะสมแต้มเพื่อแลกของในร้าน
+</div>
+</div>
+
+<!-- ====== บล็อค ROV ====== -->
+<div class="section" id="rov">
+    <div class="game-header-large">
+        <img src="https://img2.pic.in.th/IMG_49894cbf4e0e07c6d632.jpeg" alt="ROV">
+        <h2>ROV rate 🫧</h2>
+    </div>
+    <div class="item-grid">
+        <div class="item-row" onclick="toggleItem(this, 'ROV 11 coupons', 10)"><div class="check-icon">✓</div><span class="item-name">11 coupons</span><span class="item-price">10 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 24 coupons', 20)"><div class="check-icon">✓</div><span class="item-name">24 coupons</span><span class="item-price">20 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 60 coupons', 50)"><div class="check-icon">✓</div><span class="item-name">60 coupons</span><span class="item-price">50 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 110 coupons', 88)"><div class="check-icon">✓</div><span class="item-name">110 coupons</span><span class="item-price">88 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 185 coupons', 145)"><div class="check-icon">✓</div><span class="item-name">185 coupons</span><span class="item-price">145 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 370 coupons', 290)"><div class="check-icon">✓</div><span class="item-name">370 coupons</span><span class="item-price">290 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 620 coupons', 848)"><div class="check-icon">✓</div><span class="item-name">620 coupons</span><span class="item-price">848 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'ROV 1240 coupons', 968)"><div class="check-icon">✓</div><span class="item-name">1240 coupons</span><span class="item-price">968 bath</span></div>
+    </div>
+    
+    <div class="game-footer">
+        <div class="shop-name">🧸 s𑄝l݂mua݁yiꫀིྀა ィ 🛒</div>
+        <p><span class="alert">❗️</span> เติมเองไม่ผ่านใคร <span class="alert">❗️</span></p>
+        <p>🌻 ใช้แค่ ID ☁️</p>
+        <p>💵 True money / Bank ✅</p>
+    </div>
+</div>
+
+<!-- ====== บล็อค Free Fire ====== -->
+<div class="section" id="ff">
+    <div class="game-header-large">
+        <img src="https://img1.pic.in.th/images/IMG_4985715fe769e6bb9683.jpeg" alt="Free Fire">
+        <h2>Free Fire rate 🫧</h2>
+    </div>
+    
+    <div class="item-grid">
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 33 💎', 10)"><div class="check-icon">✓</div><span class="item-name">33 💎</span><span class="item-price">10 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 68 💎', 20)"><div class="check-icon">✓</div><span class="item-name">68 💎</span><span class="item-price">20 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 172 💎', 50)"><div class="check-icon">✓</div><span class="item-name">172 💎</span><span class="item-price">50 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 310 💎', 87)"><div class="check-icon">✓</div><span class="item-name">310 💎</span><span class="item-price">87 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 517 💎', 144)"><div class="check-icon">✓</div><span class="item-name">517 💎</span><span class="item-price">144 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 690 💎', 190)"><div class="check-icon">✓</div><span class="item-name">690 💎</span><span class="item-price">190 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 1052 💎', 290)"><div class="check-icon">✓</div><span class="item-name">1052 💎</span><span class="item-price">290 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 1801 💎', 475)"><div class="check-icon">✓</div><span class="item-name">1801 💎</span><span class="item-price">475 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire 3698 💎', 960)"><div class="check-icon">✓</div><span class="item-name">3698 💎</span><span class="item-price">960 bath</span></div>
+    </div>
+
+    <div class="category-subtitle">📦 แพ็กเกจ / บัตรต่างๆ</div>
+    <div class="item-grid">
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire บปช', 38)"><div class="check-icon">✓</div><span class="item-name">บปช</span><span class="item-price">38 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire Week', 68)"><div class="check-icon">✓</div><span class="item-name">Week</span><span class="item-price">68 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire Mini', 33)"><div class="check-icon">✓</div><span class="item-name">Mini</span><span class="item-price">33 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire Month', 285)"><div class="check-icon">✓</div><span class="item-name">Month</span><span class="item-price">285 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Free Fire Booyah pass', 88)"><div class="check-icon">✓</div><span class="item-name">Booyah pass</span><span class="item-price">88 bath</span></div>
+    </div>
+    
+    <div class="game-footer">
+        <div class="shop-name">🧸 s𑄝l݂mua݁yiꫀིྀა ィ 🛒</div>
+        <p><span class="alert">❗️</span> เติมเองไม่ผ่านใคร <span class="alert">❗️</span></p>
+        <p>🌻 ใช้แค่ UID / Email (เพื่อรับใบเสร็จ) ☁️</p>
+        <p>💵 True money / Bank ✅</p>
+    </div>
+</div>
+
+<!-- ====== บล็อค Valorant ====== -->
+<div class="section" id="val">
+    <div class="game-header-large">
+        <img src="https://img1.pic.in.th/images/IMG_49918a32f0eac3181c93.jpeg" alt="Valorant">
+        <h2>Valorant rate 🫧</h2>
+    </div>
+    <div class="item-grid">
+        <div class="item-row" onclick="toggleItem(this, 'Valorant 475 point', 125)"><div class="check-icon">✓</div><span class="item-name">475 point</span><span class="item-price">125 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Valorant 1000 point', 246)"><div class="check-icon">✓</div><span class="item-name">1000 point</span><span class="item-price">246 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Valorant 2050 point', 490)"><div class="check-icon">✓</div><span class="item-name">2050 point</span><span class="item-price">490 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Valorant 3650 point', 867)"><div class="check-icon">✓</div><span class="item-name">3650 point</span><span class="item-price">867 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Valorant 5350 point', 1245)"><div class="check-icon">✓</div><span class="item-name">5350 point</span><span class="item-price">1245 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Valorant 11000 point', 2483)"><div class="check-icon">✓</div><span class="item-name">11000 point</span><span class="item-price">2483 bath</span></div>
+    </div>
+
+    <div class="game-footer">
+        <div class="shop-name">🧸 s𑄝l݂mua݁yiꫀིྀა ィ 🛒</div>
+        <p><span class="alert">❗️</span> เติมเองไม่ผ่านใคร <span class="alert">❗️</span></p>
+        <p>🌻 ใช้แค่ RIOT ID (ตัวอย่าง abcd#1234) ☁️</p>
+        <p>💵 True money / Bank ✅</p>
+    </div>
+</div>
+
+<!-- ====== บล็อค Identity V ====== -->
+<div class="section" id="idv">
+    <div class="game-header-large">
+        <img src="https://img1.pic.in.th/images/IMG_4993e805eb5599e470e0.jpeg" alt="Identity V">
+        <h2>Identity V rate 🫧</h2>
+    </div>
+    <div class="item-grid">
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 66 echoes', 33)"><div class="check-icon">✓</div><span class="item-name">66 echoes</span><span class="item-price">33 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 203 echoes', 88)"><div class="check-icon">✓</div><span class="item-name">203 echoes</span><span class="item-price">88 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 335 echoes', 155)"><div class="check-icon">✓</div><span class="item-name">335 echoes</span><span class="item-price">155 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 759 echoes', 305)"><div class="check-icon">✓</div><span class="item-name">759 echoes</span><span class="item-price">305 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 2227 echoes', 905)"><div class="check-icon">✓</div><span class="item-name">2227 echoes</span><span class="item-price">905 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 3663 echoes', 1510)"><div class="check-icon">✓</div><span class="item-name">3663 echoes</span><span class="item-price">1510 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Identity V 7249 echoes', 3015)"><div class="check-icon">✓</div><span class="item-name">7249 echoes</span><span class="item-price">3015 bath</span></div>
+    </div>
+
+    <div class="game-footer">
+        <div class="shop-name">🧸 s𑄝l݂mua݁yiꫀིྀა ィ 🛒</div>
+        <p><span class="alert">❗️</span> เติมเองไม่ผ่านใคร <span class="alert">❗️</span></p>
+        <p>🌻 ใช้แค่ UID / Server ☁️</p>
+        <p>💵 True money / Bank ✅</p>
+    </div>
+</div>
+
+<!-- ====== บล็อค Heartopia ====== -->
+<div class="section" id="ht">
+    <div class="game-header-large">
+        <img src="https://img2.pic.in.th/IMG_499295ff08cc33a3c867.jpeg" alt="Heartopia">
+        <h2>Heartopia rate 🫧</h2>
+    </div>
+    <div class="item-grid">
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 20 ❤️', 20)"><div class="check-icon">✓</div><span class="item-name">20 ❤️</span><span class="item-price">20 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 60 ❤️', 40)"><div class="check-icon">✓</div><span class="item-name">60 ❤️</span><span class="item-price">40 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 320 ❤️', 168)"><div class="check-icon">✓</div><span class="item-name">320 ❤️</span><span class="item-price">168 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 730 ❤️', 350)"><div class="check-icon">✓</div><span class="item-name">730 ❤️</span><span class="item-price">350 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 1370 ❤️', 630)"><div class="check-icon">✓</div><span class="item-name">1370 ❤️</span><span class="item-price">630 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 2130 ❤️', 960)"><div class="check-icon">✓</div><span class="item-name">2130 ❤️</span><span class="item-price">960 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 3550 ❤️', 1558)"><div class="check-icon">✓</div><span class="item-name">3550 ❤️</span><span class="item-price">1558 bath</span></div>
+        <div class="item-row" onclick="toggleItem(this, 'Heartopia 7050 ❤️', 3072)"><div class="check-icon">✓</div><span class="item-name">7050 ❤️</span><span class="item-price">3072 bath</span></div>
+    </div>
+
+    <div class="game-footer">
+        <div class="shop-name">🧸 s𑄝l݂mua݁yiꫀིྀა ィ 🛒</div>
+        <p><span class="alert">❗️</span> เติมเองไม่ผ่านใคร <span class="alert">❗️</span></p>
+        <p>🌻 ใช้แค่ ID / Server ☁️</p>
+        <p>💵 True money / Bank ✅</p>
+    </div>
+</div>
+
+<!-- ====== ปุ่มติดต่อ ====== -->
+<a href="https://www.facebook.com/profile.php?id=61577328182486" target="_blank" class="contact-btn">
+    💬 สอบถามเพิ่มเติม / ติดต่อทาง Facebook
+</a>
+
+<!-- Floating Bottom Bar -->
+<div class="bottom-bar" id="bottomBar">
+  <div class="bb-total">ยอดรวม: <span>0</span> bath</div>
+  <button class="bb-btn" onclick="openSummary()">ดูรายการ ✨</button>
+</div>
+
+<!-- Summary Modal -->
+<div class="modal-overlay" id="summaryModal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="color:var(--main); font-size: 18px; font-weight: 500;">🛒 สรุปรายการสั่งซื้อ</h3>
+      <span style="cursor:pointer; font-size: 26px; color: #ccc;" onclick="closeSummary()">×</span>
+    </div>
+    <div class="modal-items" id="modalItems"></div>
+    <div style="border-top: 1.5px dashed var(--border-green); padding-top: 15px; margin-top: 10px; text-align: right;">
+        <strong style="font-size: 16px; color: var(--text-main);">รวมทั้งสิ้น: <span style="color:var(--main); font-size:18px;" id="modalTotal">0</span> bath</strong>
+    </div>
+    <button class="modal-btn-checkout" id="checkoutBtn" onclick="checkout()">
+      คัดลอก & ส่งทาง Facebook
+    </button>
+    <p id="statusMsg" style="font-size:13px; text-align:center; margin-top:12px; color:#28a745; display:none; font-weight: 400;">
+        ✅ คัดลอกแล้ว! กำลังไปที่ Facebook...
+    </p>
+  </div>
+</div>
+
+</div>
+
+<script>
+let cart = [];
+const FB_URL = "https://www.facebook.com/profile.php?id=61577328182486";
+
+// สร้างอิโมจิลอยพื้นหลัง
+const emojiContainer = document.getElementById('floating-emojis');
+const emojisList = ['💐', '👒', '☘️', '🌷', '🪷', '🌟'];
+const numEmojis = 12;
+
+for (let i = 0; i < numEmojis; i++) {
+    const el = document.createElement('div');
+    el.className = 'emoji-pt';
+    el.textContent = emojisList[Math.floor(Math.random() * emojisList.length)];
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = (Math.random() * 14 + 16) + 'px';
+    el.style.animationDuration = (Math.random() * 15 + 12) + 's';
+    el.style.animationDelay = '-' + (Math.random() * 25) + 's';
+    emojiContainer.appendChild(el);
+}
+
+function toggleItem(el, name, price) {
+    const index = cart.findIndex(item => item.name === name);
+    if (index > -1) {
+        cart.splice(index, 1);
+        el.classList.remove('selected');
+    } else {
+        cart.push({ name, price });
+        el.classList.add('selected');
+    }
+    updateBar();
+}
+
+function updateBar() {
+    const bar = document.getElementById('bottomBar');
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    document.querySelector('.bb-total span').innerText = total;
+    
+    if (cart.length > 0) {
+        bar.classList.add('active');
+    } else {
+        bar.classList.remove('active');
+    }
+}
+
+function openSummary() {
+    const list = document.getElementById('modalItems');
+    const total = cart.reduce((sum, item) => sum + item.price, 0);
+    list.innerHTML = cart.map(item => `
+        <div class="modal-item">
+            <span style="color:var(--text-main);">• ${item.name}</span>
+            <span style="font-weight:500; color:var(--dark);">${item.price} bath</span>
+        </div>
+    `).join('');
+    document.getElementById('modalTotal').innerText = total;
+    document.getElementById('summaryModal').classList.add('show');
+    
+    // Reset status
+    document.getElementById('checkoutBtn').innerText = "คัดลอก & ส่งทาง Facebook";
+    document.getElementById('statusMsg').style.display = "none";
+}
+
+function closeSummary() {
+    document.getElementById('summaryModal').classList.remove('show');
+}
+
+function checkout() {
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+    let text = "สวัสดีค่ะ s𑄝l݂mua݁yiꫀིྀა shop ✨\nสนใจสั่งซื้อรายการดังนี้ค่ะ:\n\n";
+    cart.forEach(item => {
+        text += `✅ ${item.name} - ${item.price} bath\n`;
+    });
+    text += `\n💰 ยอดรวมทั้งหมด: ${total} bath\n`;
+    text += `--------------------\n`;
+    text += `(คัดลอกมาจากเว็บไซต์ร้านค่ะ)`;
+
+    // Copying logic
+    const textArea = document.createElement("textarea");
+    textArea.value = text;
+    textArea.style.position = "fixed";
+    textArea.style.left = "-9999px";
+    textArea.style.top = "0";
+    document.body.appendChild(textArea);
+    textArea.focus();
+    textArea.select();
+    textArea.setSelectionRange(0, 99999);
+
+    try {
+        document.execCommand('copy');
+        document.getElementById('statusMsg').style.display = "block";
+        document.getElementById('statusMsg').innerHTML = `✅ คัดลอกรายการแล้ว!<br><a href="${FB_URL}" target="_blank" style="color:var(--main); text-decoration:underline; font-weight:500; display:inline-block; margin-top:8px;">กดที่นี่เพื่อไปหน้า Facebook แชท</a>`;
+        document.getElementById('checkoutBtn').innerText = "กำลังนำคุณไป Facebook...";
+    } catch (err) {
+    }
+    
+    document.body.removeChild(textArea);
+    window.location.href = FB_URL;
+}
+</script>
+</body>
+</html>
+
+
+
+
+```
