@@ -1,4 +1,4 @@
-```html
+<html>
 <!DOCTYPE html>
 <html lang="th">
 <head>
@@ -26,7 +26,7 @@ html { scroll-behavior: smooth; }
 body{
 background: var(--bg-gradient);
 background-size: 400% 400%;
-animation: aurora 15s ease infinite; /* เพิ่มแอนิเมชันให้พื้นหลังไหลแบบแสงเหนือ */
+animation: aurora 15s ease infinite;
 color: var(--text-main);
 display:flex;
 justify-content:center;
@@ -537,154 +537,4 @@ flex-shrink: 0;
         <div class="item-row" onclick="toggleItem(this, 'Heartopia 320 ❤️', 168)"><div class="check-icon">✓</div><span class="item-name">320 ❤️</span><span class="item-price">168 bath</span></div>
         <div class="item-row" onclick="toggleItem(this, 'Heartopia 730 ❤️', 350)"><div class="check-icon">✓</div><span class="item-name">730 ❤️</span><span class="item-price">350 bath</span></div>
         <div class="item-row" onclick="toggleItem(this, 'Heartopia 1370 ❤️', 630)"><div class="check-icon">✓</div><span class="item-name">1370 ❤️</span><span class="item-price">630 bath</span></div>
-        <div class="item-row" onclick="toggleItem(this, 'Heartopia 2130 ❤️', 960)"><div class="check-icon">✓</div><span class="item-name">2130 ❤️</span><span class="item-price">960 bath</span></div>
-        <div class="item-row" onclick="toggleItem(this, 'Heartopia 3550 ❤️', 1558)"><div class="check-icon">✓</div><span class="item-name">3550 ❤️</span><span class="item-price">1558 bath</span></div>
-        <div class="item-row" onclick="toggleItem(this, 'Heartopia 7050 ❤️', 3072)"><div class="check-icon">✓</div><span class="item-name">7050 ❤️</span><span class="item-price">3072 bath</span></div>
-    </div>
-
-    <div class="game-footer">
-        <div class="shop-name">🧸 s𑄝l݂mua݁yiꫀིྀა ィ 🛒</div>
-        <p><span class="alert">❗️</span> เติมเองไม่ผ่านใคร <span class="alert">❗️</span></p>
-        <p>🌻 ใช้แค่ ID / Server ☁️</p>
-        <p>💵 True money / Bank ✅</p>
-    </div>
-</div>
-
-<!-- ====== ปุ่มติดต่อ ====== -->
-<a href="https://www.facebook.com/profile.php?id=61577328182486" target="_blank" class="contact-btn">
-    💬 สอบถามเพิ่มเติม / ติดต่อทาง Facebook
-</a>
-
-<!-- Floating Bottom Bar -->
-<div class="bottom-bar" id="bottomBar">
-  <div class="bb-total">ยอดรวม: <span>0</span> bath</div>
-  <button class="bb-btn" onclick="openSummary()">ดูรายการ ✨</button>
-</div>
-
-<!-- Summary Modal -->
-<div class="modal-overlay" id="summaryModal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h3 style="color:var(--main); font-size: 18px; font-weight: 500;">🛒 สรุปรายการสั่งซื้อ</h3>
-      <span style="cursor:pointer; font-size: 26px; color: #ccc;" onclick="closeSummary()">×</span>
-    </div>
-    <div class="modal-items" id="modalItems"></div>
-    <div style="border-top: 1.5px dashed var(--border-green); padding-top: 15px; margin-top: 10px; text-align: right;">
-        <strong style="font-size: 16px; color: var(--text-main);">รวมทั้งสิ้น: <span style="color:var(--main); font-size:18px;" id="modalTotal">0</span> bath</strong>
-    </div>
-    <button class="modal-btn-checkout" id="checkoutBtn" onclick="checkout()">
-      คัดลอก & ส่งทาง Facebook
-    </button>
-    <p id="statusMsg" style="font-size:13px; text-align:center; margin-top:12px; color:#28a745; display:none; font-weight: 400;">
-        ✅ คัดลอกแล้ว! กำลังไปที่ Facebook...
-    </p>
-  </div>
-</div>
-
-</div>
-
-<script>
-let cart = [];
-const FB_URL = "https://www.facebook.com/profile.php?id=61577328182486";
-
-// สร้างอิโมจิลอยพื้นหลัง
-const emojiContainer = document.getElementById('floating-emojis');
-const emojisList = ['💐', '👒', '☘️', '🌷', '🪷', '🌟'];
-const numEmojis = 12;
-
-for (let i = 0; i < numEmojis; i++) {
-    const el = document.createElement('div');
-    el.className = 'emoji-pt';
-    el.textContent = emojisList[Math.floor(Math.random() * emojisList.length)];
-    el.style.left = Math.random() * 100 + 'vw';
-    el.style.fontSize = (Math.random() * 14 + 16) + 'px';
-    el.style.animationDuration = (Math.random() * 15 + 12) + 's';
-    el.style.animationDelay = '-' + (Math.random() * 25) + 's';
-    emojiContainer.appendChild(el);
-}
-
-function toggleItem(el, name, price) {
-    const index = cart.findIndex(item => item.name === name);
-    if (index > -1) {
-        cart.splice(index, 1);
-        el.classList.remove('selected');
-    } else {
-        cart.push({ name, price });
-        el.classList.add('selected');
-    }
-    updateBar();
-}
-
-function updateBar() {
-    const bar = document.getElementById('bottomBar');
-    const total = cart.reduce((sum, item) => sum + item.price, 0);
-    document.querySelector('.bb-total span').innerText = total;
-    
-    if (cart.length > 0) {
-        bar.classList.add('active');
-    } else {
-        bar.classList.remove('active');
-    }
-}
-
-function openSummary() {
-    const list = document.getElementById('modalItems');
-    const total = cart.reduce((sum, item) => sum + item.price, 0);
-    list.innerHTML = cart.map(item => `
-        <div class="modal-item">
-            <span style="color:var(--text-main);">• ${item.name}</span>
-            <span style="font-weight:500; color:var(--dark);">${item.price} bath</span>
-        </div>
-    `).join('');
-    document.getElementById('modalTotal').innerText = total;
-    document.getElementById('summaryModal').classList.add('show');
-    
-    // Reset status
-    document.getElementById('checkoutBtn').innerText = "คัดลอก & ส่งทาง Facebook";
-    document.getElementById('statusMsg').style.display = "none";
-}
-
-function closeSummary() {
-    document.getElementById('summaryModal').classList.remove('show');
-}
-
-function checkout() {
-    let total = cart.reduce((sum, item) => sum + item.price, 0);
-    let text = "สวัสดีค่ะ s𑄝l݂mua݁yiꫀིྀა shop ✨\nสนใจสั่งซื้อรายการดังนี้ค่ะ:\n\n";
-    cart.forEach(item => {
-        text += `✅ ${item.name} - ${item.price} bath\n`;
-    });
-    text += `\n💰 ยอดรวมทั้งหมด: ${total} bath\n`;
-    text += `--------------------\n`;
-    text += `(คัดลอกมาจากเว็บไซต์ร้านค่ะ)`;
-
-    // Copying logic
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "fixed";
-    textArea.style.left = "-9999px";
-    textArea.style.top = "0";
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    textArea.setSelectionRange(0, 99999);
-
-    try {
-        document.execCommand('copy');
-        document.getElementById('statusMsg').style.display = "block";
-        document.getElementById('statusMsg').innerHTML = `✅ คัดลอกรายการแล้ว!<br><a href="${FB_URL}" target="_blank" style="color:var(--main); text-decoration:underline; font-weight:500; display:inline-block; margin-top:8px;">กดที่นี่เพื่อไปหน้า Facebook แชท</a>`;
-        document.getElementById('checkoutBtn').innerText = "กำลังนำคุณไป Facebook...";
-    } catch (err) {
-    }
-    
-    document.body.removeChild(textArea);
-    window.location.href = FB_URL;
-}
-</script>
-</body>
-</html>
-
-
-
-
-```
+        <
